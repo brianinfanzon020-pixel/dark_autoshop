@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dark Knight Auto Shop</title>
+  <link rel="stylesheet" href="dark_knight.css" />
+  <style>
+  
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 0 24px 20px;
+      margin-top: -10px;
+    }
+    .hero-divider::before,
+    .hero-divider::after {
+      content: '';
+      flex: 1;
+      max-width: 200px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-lit));
+    }
+    .hero-divider::after {
+      background: linear-gradient(90deg, var(--border-lit), transparent);
+    }
+    .hero-divider span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      color: var(--gold-dim);
+    }
+
+
+    .cat-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 48px 24px 72px;
+    }
+    .cat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      width: 200px;
+      padding: 32px 20px 28px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .cat-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .cat-card:hover { border-color: var(--border-lit); transform: translateY(-5px); color: var(--text-light); }
+    .cat-card:hover::before { transform: scaleX(1); }
+    .cat-icono { font-size: 2.2rem; display: block; margin-bottom: 14px; }
+    .cat-nombre {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .cat-desc {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    .section-label {
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 5px;
+      color: var(--muted);
+      padding: 48px 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo-bat">🦇</div>
+    <h1 class="nombre-empresa">Dark Knight Auto Shop</h1>
+    <p class="slogan">El vehículo perfecto para las sombras</p>
+  </header>
+
+  
+  <!-- Misión y Visión -->
+  <section class="info-section">
+    <div class="card">
+      <h2>⚔ Nuestra Misión</h2>
+      <p>En Dark Knight Auto Shop operamos en las sombras para traerte los mejores vehículos del mercado. Atención personalizada, honestidad y precios justos en cada transacción.</p>
+    </div>
+    <div class="card">
+      <h2>🌑 Nuestra Visión</h2>
+      <p>Ser la agencia más sofisticada y confiable de la región. Queremos que cada cliente salga sintiéndose invencible, con las llaves de su auto ideal en la mano.</p>
+    </div>
+  </section>
+
+  <div class="hero-divider"><span>◆ EXPLORA EL CATÁLOGO ◆</span></div>
+
+  <!-- Categorías con cards visuales -->
+  <div class="cat-nav">
+    <a href="dk_sedanes.html" class="cat-card">
+      <span class="cat-icono">🚗</span>
+      <span class="cat-nombre">Sedanes</span>
+      <span class="cat-desc">Elegancia silenciosa en cada kilómetro</span>
+    </a>
+    <a href="dk_suvs.html" class="cat-card">
+      <span class="cat-icono">🚙</span>
+      <span class="cat-nombre">SUVs</span>
+      <span class="cat-desc">Dominio total del terreno y la oscuridad</span>
+    </a>
+    <a href="dk_deportivos.html" class="cat-card">
+      <span class="cat-icono">🏎️</span>
+      <span class="cat-nombre">Deportivos</span>
+      <span class="cat-desc">Velocidad que despierta a la noche</span>
+    </a>
+    <a href="dk_electricos.html" class="cat-card">
+      <span class="cat-icono">⚡</span>
+      <span class="cat-nombre">Eléctricos</span>
+      <span class="cat-desc">El futuro silencioso ya está aquí</span>
+    </a>
+  </div>
+
+  <footer>
+    <span class="bat-footer">🦇</span>
+    <p>Dark Knight Auto Shop &mdash; Todos los derechos reservados</p>
+  </footer>
+
+</body>
+</html>

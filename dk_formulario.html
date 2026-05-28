@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto – Dark Knight Auto Shop</title>
+  <link rel="stylesheet" href="dark_knight.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo-bat">🦇</div>
+    <h1 class="nombre-empresa">Dark Knight Auto Shop</h1>
+    <p class="slogan">El vehículo perfecto para las sombras</p>
+  </header>
+
+  <nav class="navbar">
+    <a href="dk_sedanes.html" class="nav-item"><span class="nav-icono">🚗</span> Sedanes</a>
+    <a href="dk_suvs.html"    class="nav-item"><span class="nav-icono">🚙</span> SUVs</a>
+    <a href="dk_deportivos.html" class="nav-item"><span class="nav-icono">🏎️</span> Deportivos</a>
+    <a href="dk_electricos.html" class="nav-item"><span class="nav-icono">⚡</span> Eléctricos</a>
+  </nav>
+
+  <section class="form-section">
+    <h2>🦇 Solicitud de Contacto</h2>
+    <p class="form-subtitle">Inicia tu misión — te responderemos desde las sombras</p>
+
+    <div class="formulario">
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" placeholder="Tu nombre..." />
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="correo">Correo electrónico</label>
+        <input type="email" id="correo" placeholder="correo@ejemplo.com" />
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" placeholder="+52 (000) 000-0000" />
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="auto">Vehículo de interés</label>
+        <input type="text" id="auto" placeholder="Modelo o categoría que te interesa..." />
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="operacion">Tipo de operación</label>
+        <select id="operacion">
+          <option value="">¿Cuál es tu misión?</option>
+          <option value="comprar">Adquirir un vehículo</option>
+          <option value="vender">Entregar mi vehículo</option>
+        </select>
+      </div>
+
+      <div class="campo-grupo">
+        <label class="campo-label" for="mensaje">Detalles de la misión</label>
+        <textarea id="mensaje" placeholder="Cuéntanos más sobre lo que buscas..." rows="4"></textarea>
+      </div>
+
+      <button onclick="enviarFormulario()">Enviar misión &nbsp;🦇</button>
+
+      <p id="confirmacion" class="confirmacion"></p>
+
+    </div>
+  </section>
+
+  <footer>
+    <span class="bat-footer">🦇</span>
+    <p>Dark Knight Auto Shop &mdash; Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    function enviarFormulario() {
+      var nombre    = document.getElementById('nombre').value.trim();
+      var correo    = document.getElementById('correo').value.trim();
+      var operacion = document.getElementById('operacion').value;
+      var mensaje   = document.getElementById('confirmacion');
+
+      if (!nombre || !correo || !operacion) {
+        mensaje.style.color = '#b05070';
+        mensaje.textContent = '⚠ Completa tu nombre, correo y tipo de operación.';
+        return;
+      }
+
+      mensaje.style.color = 'var(--gold)';
+      mensaje.textContent = '✦ Misión recibida, ' + nombre + '. Te contactaremos desde las sombras. ✦';
+
+      ['nombre','correo','telefono','auto','operacion','mensaje'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+    }
+  </script>
+
+</body>
+</html>
